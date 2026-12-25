@@ -2077,3 +2077,171 @@ const DP_PRESENT = {
     }
   ]
 };
+// Imperativ: drei Anredeformen, mit zulässigen Varianten für die du-Form.
+const DP_IMPERATIVE = {
+  tense: 'Imperativ',
+  persons: ['du', 'ihr', 'Sie'],
+  groups: [
+    ['imp-regular','Regelmäßige Imperativbildung', [
+      ['machen','mach / mache','macht','machen Sie'],
+      ['spielen','spiel / spiele','spielt','spielen Sie'],
+      ['lernen','lern / lerne','lernt','lernen Sie'],
+      ['kaufen','kauf / kaufe','kauft','kaufen Sie'],
+      ['sagen','sag / sage','sagt','sagen Sie'],
+      ['fragen','frag / frage','fragt','fragen Sie'],
+      ['hören','hör / höre','hört','hören Sie'],
+      ['zeigen','zeig / zeige','zeigt','zeigen Sie'],
+      ['suchen','such / suche','sucht','suchen Sie'],
+      ['wohnen','wohn / wohne','wohnt','wohnen Sie'],
+      ['zahlen','zahl / zahle','zahlt','zahlen Sie'],
+      ['bezahlen','bezahl / bezahle','bezahlt','bezahlen Sie'],
+      ['besuchen','besuch / besuche','besucht','besuchen Sie'],
+      ['holen','hol / hole','holt','holen Sie'],
+      ['kochen','koch / koche','kocht','kochen Sie'],
+      ['backen','back / backe','backt','backen Sie'],
+      ['lachen','lach / lache','lacht','lachen Sie'],
+      ['weinen','wein / weine','weint','weinen Sie'],
+      ['tanzen','tanz / tanze','tanzt','tanzen Sie'],
+      ['malen','mal / male','malt','malen Sie'],
+      ['schreiben','schreib / schreibe','schreibt','schreiben Sie'],
+      ['bleiben','bleib / bleibe','bleibt','bleiben Sie'],
+      ['kommen','komm / komme','kommt','kommen Sie'],
+      ['gehen','geh / gehe','geht','gehen Sie'],
+      ['stehen','steh / stehe','steht','stehen Sie'],
+      ['sitzen','sitz / sitze','sitzt','sitzen Sie'],
+      ['trinken','trink / trinke','trinkt','trinken Sie'],
+      ['schwimmen','schwimm / schwimme','schwimmt','schwimmen Sie'],
+      ['singen','sing / singe','singt','singen Sie'],
+      ['bringen','bring / bringe','bringt','bringen Sie'],
+      ['probieren','probier / probiere','probiert','probieren Sie'],
+      ['erklären','erklär / erkläre','erklärt','erklären Sie'],
+      ['wiederholen','wiederhol / wiederhole','wiederholt','wiederholen Sie'],
+      ['verstehen','versteh / verstehe','versteht','verstehen Sie'],
+      ['schließen','schließ / schließe','schließt','schließen Sie'],
+      ['putzen','putz / putze','putzt','putzen Sie'],
+      ['üben','üb / übe','übt','üben Sie']
+    ]],
+    ['imp-e-ending','Imperativ mit Endung -e', [
+      ['arbeiten','arbeite','arbeitet','arbeiten Sie'],
+      ['warten','warte','wartet','warten Sie'],
+      ['antworten','antworte','antwortet','antworten Sie'],
+      ['öffnen','öffne','öffnet','öffnen Sie'],
+      ['rechnen','rechne','rechnet','rechnen Sie'],
+      ['zeichnen','zeichne','zeichnet','zeichnen Sie'],
+      ['atmen','atme','atmet','atmen Sie'],
+      ['reden','rede','redet','reden Sie'],
+      ['baden','bade','badet','baden Sie'],
+      ['bitten','bitte','bittet','bitten Sie'],
+      ['finden','finde','findet','finden Sie'],
+      ['melden','melde','meldet','melden Sie'],
+      ['retten','rette','rettet','retten Sie'],
+      ['basteln','bastle / bastele','bastelt','basteln Sie'],
+      ['sammeln','sammle / sammele','sammelt','sammeln Sie'],
+      ['lächeln','lächle / lächele','lächelt','lächeln Sie']
+    ]],
+    ['imp-e-i','Stammvokalwechsel e → i', [
+      ['nehmen','nimm','nehmt','nehmen Sie'],
+      ['geben','gib','gebt','geben Sie'],
+      ['essen','iss','esst','essen Sie'],
+      ['sprechen','sprich','sprecht','sprechen Sie'],
+      ['helfen','hilf','helft','helfen Sie'],
+      ['treffen','triff','trefft','treffen Sie'],
+      ['werfen','wirf','werft','werfen Sie'],
+      ['treten','tritt','tretet','treten Sie'],
+      ['brechen','brich','brecht','brechen Sie'],
+      ['vergessen','vergiss','vergesst','vergessen Sie'],
+      ['messen','miss','messt','messen Sie']
+    ]],
+    ['imp-e-ie','Stammvokalwechsel e → ie', [
+      ['lesen','lies','lest','lesen Sie'],
+      ['sehen','sieh','seht','sehen Sie'],
+      ['empfehlen','empfiehl','empfehlt','empfehlen Sie']
+    ]],
+    ['imp-no-umlaut','Verben ohne Umlaut im Imperativ', [
+      ['fahren','fahr / fahre','fahrt','fahren Sie'],
+      ['schlafen','schlaf / schlafe','schlaft','schlafen Sie'],
+      ['laufen','lauf / laufe','lauft','laufen Sie'],
+      ['tragen','trag / trage','tragt','tragen Sie'],
+      ['waschen','wasch / wasche','wascht','waschen Sie'],
+      ['fangen','fang / fange','fangt','fangen Sie'],
+      ['halten','halt / halte','haltet','halten Sie'],
+      ['lassen','lass / lasse','lasst','lassen Sie'],
+      ['fallen','fall / falle','fallt','fallen Sie'],
+      ['raten','rate','ratet','raten Sie'],
+      ['schlagen','schlag / schlage','schlagt','schlagen Sie']
+    ]],
+    ['imp-special','Hilfsverben und Sonderformen', [
+      ['sein','sei','seid','seien Sie'],
+      ['haben','hab / habe','habt','haben Sie'],
+      ['werden','werde','werdet','werden Sie'],
+      ['tun','tu / tue','tut','tun Sie']
+    ]],
+    ['imp-separable','Trennbare Verben', [
+      ['aufstehen','steh auf / stehe auf','steht auf','stehen Sie auf'],
+      ['einkaufen','kauf ein / kaufe ein','kauft ein','kaufen Sie ein'],
+      ['aufräumen','räum auf / räume auf','räumt auf','räumen Sie auf'],
+      ['abholen','hol ab / hole ab','holt ab','holen Sie ab'],
+      ['abbiegen','bieg ab / biege ab','biegt ab','biegen Sie ab'],
+      ['anfangen','fang an / fange an','fangt an','fangen Sie an'],
+      ['anrufen','ruf an / rufe an','ruft an','rufen Sie an'],
+      ['ankommen','komm an / komme an','kommt an','kommen Sie an'],
+      ['aufhören','hör auf / höre auf','hört auf','hören Sie auf'],
+      ['aufmachen','mach auf / mache auf','macht auf','machen Sie auf'],
+      ['zumachen','mach zu / mache zu','macht zu','machen Sie zu'],
+      ['ausmachen','mach aus / mache aus','macht aus','machen Sie aus'],
+      ['anmachen','mach an / mache an','macht an','machen Sie an'],
+      ['einsteigen','steig ein / steige ein','steigt ein','steigen Sie ein'],
+      ['aussteigen','steig aus / steige aus','steigt aus','steigen Sie aus'],
+      ['umsteigen','steig um / steige um','steigt um','steigen Sie um'],
+      ['mitkommen','komm mit / komme mit','kommt mit','kommen Sie mit'],
+      ['mitbringen','bring mit / bringe mit','bringt mit','bringen Sie mit'],
+      ['mitnehmen','nimm mit','nehmt mit','nehmen Sie mit'],
+      ['abgeben','gib ab','gebt ab','geben Sie ab'],
+      ['vorlesen','lies vor','lest vor','lesen Sie vor'],
+      ['zuhören','hör zu / höre zu','hört zu','hören Sie zu'],
+      ['nachsprechen','sprich nach','sprecht nach','sprechen Sie nach'],
+      ['abschreiben','schreib ab / schreibe ab','schreibt ab','schreiben Sie ab'],
+      ['aufschreiben','schreib auf / schreibe auf','schreibt auf','schreiben Sie auf'],
+      ['fernsehen','sieh fern','seht fern','sehen Sie fern'],
+      ['einpacken','pack ein / packe ein','packt ein','packen Sie ein'],
+      ['auspacken','pack aus / packe aus','packt aus','packen Sie aus']
+    ]],
+    ['imp-reflexive','Reflexive Verben', [
+      ['sich setzen','setz dich / setze dich','setzt euch','setzen Sie sich'],
+      ['sich beeilen','beeil dich / beeile dich','beeilt euch','beeilen Sie sich'],
+      ['sich waschen','wasch dich / wasche dich','wascht euch','waschen Sie sich'],
+      ['sich duschen','dusch dich / dusche dich','duscht euch','duschen Sie sich'],
+      ['sich kämmen','kämm dich / kämme dich','kämmt euch','kämmen Sie sich'],
+      ['sich freuen','freu dich / freue dich','freut euch','freuen Sie sich'],
+      ['sich entschuldigen','entschuldige dich','entschuldigt euch','entschuldigen Sie sich'],
+      ['sich bedanken','bedank dich / bedanke dich','bedankt euch','bedanken Sie sich'],
+      ['sich beruhigen','beruhige dich','beruhigt euch','beruhigen Sie sich'],
+      ['sich konzentrieren','konzentrier dich / konzentriere dich','konzentriert euch','konzentrieren Sie sich'],
+      ['sich erinnern','erinnere dich','erinnert euch','erinnern Sie sich'],
+      ['sich bewegen','beweg dich / bewege dich','bewegt euch','bewegen Sie sich'],
+      ['sich melden','melde dich','meldet euch','melden Sie sich'],
+      ['sich treffen','triff dich','trefft euch','treffen Sie sich']
+    ]],
+    ['imp-reflexive-separable','Reflexive und trennbare Verben', [
+      ['sich anziehen','zieh dich an / ziehe dich an','zieht euch an','ziehen Sie sich an'],
+      ['sich ausziehen','zieh dich aus / ziehe dich aus','zieht euch aus','ziehen Sie sich aus'],
+      ['sich umziehen','zieh dich um / ziehe dich um','zieht euch um','ziehen Sie sich um'],
+      ['sich ausruhen','ruh dich aus / ruhe dich aus','ruht euch aus','ruhen Sie sich aus'],
+      ['sich anmelden','melde dich an','meldet euch an','melden Sie sich an'],
+      ['sich abmelden','melde dich ab','meldet euch ab','melden Sie sich ab'],
+      ['sich vorstellen','stell dich vor / stelle dich vor','stellt euch vor','stellen Sie sich vor'],
+      ['sich hinsetzen','setz dich hin / setze dich hin','setzt euch hin','setzen Sie sich hin'],
+      ['sich umdrehen','dreh dich um / drehe dich um','dreht euch um','drehen Sie sich um'],
+      ['sich vorbereiten','bereite dich vor','bereitet euch vor','bereiten Sie sich vor']
+    ]]
+  ].map(([id,label,rows])=>({id,label,tense:'Imperativ',verbs:rows.map(([infinitive,...forms])=>({infinitive,forms}))}))
+};
+const DP_GRAMMAR_GROUPS=[...DP_PRESENT.groups,...DP_IMPERATIVE.groups,{id:'imp-all',label:'Alle Verben',tense:'Imperativ',children:DP_IMPERATIVE.groups.map(g=>g.id),hideChildren:true}];
+const dpGrammarPersons=tense=>tense==='Imperativ'?DP_IMPERATIVE.persons:DP_PRESENT.persons;
+const dpGrammarForm=(v,i,tense)=>tense==='Imperativ'?v.forms[i].split(' / ').map(f=>f[0].toUpperCase()+f.slice(1)+'!').join(' / '):v.forms[i];
+const dpGrammarSpeech=(v,i,tense)=>v.forms[i].split(' / ').map(f=>tense==='Imperativ'?f:['ich','du','er','wir','ihr','sie'][i]+' '+f).join(' oder ');
+function dpGrammarAnswer(v,i,answer,tense){
+  const imperative=tense==='Imperativ',person=dpGrammarPersons(tense)[i];
+  const norm=s=>{let a=String(s??'').normalize('NFC').trim().replace(/\s+/g,' ');if(imperative)a=a.replace(/[!.]+$/,'').trim();return a.toLowerCase()};
+  return v.forms[i].split(' / ').flatMap(f=>imperative?[f]:[f,person+' '+f,...person.split('/').map(p=>p+' '+f)]).some(f=>norm(f)===norm(answer));
+}
