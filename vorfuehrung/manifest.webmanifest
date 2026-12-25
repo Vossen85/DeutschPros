@@ -1,0 +1,26 @@
+{
+  "id": "/DeutschPros/vorfuehrung/",
+  "name": "Die DeutschPros – Vorführapp",
+  "short_name": "DeutschPros Demo",
+  "lang": "de",
+  "description": "Deutsch lernen mit Lernaufträgen, Vokabeln und Grammatik.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#17244d",
+  "background_color": "#f1f5f8",
+  "icons": [
+    {
+      "src": "../assets/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
