@@ -1,0 +1,33 @@
+begin;
+insert into public.courses(id,name) values('c72a3490-a1b1-42b8-8b84-e7b37f3a5a01','__DP test course 0a2b');
+insert into public.students(id,course_id,student_no) values('c72a3490-a1b1-42b8-8b84-e7b37f3a5a02','c72a3490-a1b1-42b8-8b84-e7b37f3a5a01',1),('c72a3490-a1b1-42b8-8b84-e7b37f3a5a03','c72a3490-a1b1-42b8-8b84-e7b37f3a5a01',2);
+insert into app_private.student_credentials(student_id,code_hash) values('c72a3490-a1b1-42b8-8b84-e7b37f3a5a02',extensions.crypt('012345ABCD',extensions.gen_salt('bf',10))),('c72a3490-a1b1-42b8-8b84-e7b37f3a5a03',extensions.crypt('FEDCBA9876',extensions.gen_salt('bf',10)));
+insert into public.vocabulary_lists(id,title,language,entries) values('c72a3490-a1b1-42b8-8b84-e7b37f3a5a04','Test list 1','English','[{"de":"Hallo","translation":"Hello"}]'),('c72a3490-a1b1-42b8-8b84-e7b37f3a5a05','Test list 2','English','[]');
+insert into public.student_vocabulary(student_id,list_id) values('c72a3490-a1b1-42b8-8b84-e7b37f3a5a02','c72a3490-a1b1-42b8-8b84-e7b37f3a5a04'),('c72a3490-a1b1-42b8-8b84-e7b37f3a5a03','c72a3490-a1b1-42b8-8b84-e7b37f3a5a05');
+insert into public.learning_assignments(id,student_id,week_start,kind,title,mode,minutes) values('c72a3490-a1b1-42b8-8b84-e7b37f3a5a06','c72a3490-a1b1-42b8-8b84-e7b37f3a5a02',current_date,'grammar','Präsens','Karteikarten',10),('c72a3490-a1b1-42b8-8b84-e7b37f3a5a07','c72a3490-a1b1-42b8-8b84-e7b37f3a5a03',current_date,'grammar','Präsens','Karteikarten',10);
+update public.learning_assignments set grammar_group='aux' where id='c72a3490-a1b1-42b8-8b84-e7b37f3a5a06';
+insert into public.student_tests(student_id,title,questions_snapshot,grade_scale,status,max_points) values('c72a3490-a1b1-42b8-8b84-e7b37f3a5a02','Test','[{"prompt":"a","answer":"SECRET","points":1}]','[95,80,65,50,25]','open',1);
+set local role anon;
+do $$
+declare login_result jsonb; snapshot jsonb; tk text; p integer;
+begin
+ if public.dp_student_login(null,'__DP test course 0a2b',1,'0000000000') is not null then raise exception 'wrong code allowed'; end if;
+ if public.dp_student_login('c72a3490-a1b1-42b8-8b84-e7b37f3a5a03',null,null,'012345ABCD') is not null then raise exception 'wrong student allowed'; end if;
+ login_result:=public.dp_student_login(null,'__dp test course 0a2b',1,'012345ABCD');
+ tk:=login_result->>'token';
+ if length(coalesce(tk,''))<>64 then raise exception 'login failed'; end if;
+ snapshot:=public.dp_student_snapshot(tk);
+ if snapshot->'student'->>'number'<>'1' or jsonb_array_length(snapshot->'vocabulary')<>1 or snapshot->'vocabulary'->0->>'title'<>'Test list 1' or jsonb_array_length(snapshot->'assignments')<>1 or snapshot->'assignments'->0->>'grammar_group'<>'aux' then raise exception 'wrong scope'; end if;
+ if (snapshot::text like '%SECRET%') or snapshot->'tests'->0 ? 'questions_snapshot' then raise exception 'solution leakage'; end if;
+ if public.dp_student_snapshot(repeat('0',64)) is not null then raise exception 'invalid token accepted'; end if;
+ if public.dp_student_practice(tk,'c72a3490-a1b1-42b8-8b84-e7b37f3a5a07','Karteikarten',1) is not null then raise exception 'cross student practice allowed'; end if;
+ if public.dp_student_practice(tk,'c72a3490-a1b1-42b8-8b84-e7b37f3a5a06','Schreibmodus',1) is not null then raise exception 'wrong mode allowed'; end if;
+ p:=public.dp_student_practice(tk,'c72a3490-a1b1-42b8-8b84-e7b37f3a5a06','Karteikarten',1);
+ if p is null then raise exception 'own practice denied'; end if;
+ if not public.dp_student_logout(tk) then raise exception 'logout call failed'; end if;
+ snapshot:=public.dp_student_snapshot(tk);
+ if snapshot is not null then raise exception 'session still valid'; end if;
+ if has_table_privilege('anon','public.students','SELECT') or has_table_privilege('anon','app_private.student_sessions','SELECT') or has_table_privilege('anon','public.student_tests','SELECT') then raise exception 'direct table exposure'; end if;
+end $$;
+reset role;
+rollback;
