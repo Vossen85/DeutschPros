@@ -2,10 +2,10 @@
 // Cache only public static files. Student sessions, records and Supabase requests are never cached.
 const DEMO=self.registration.scope.includes('/vorfuehrung/');
 const PREFIX=DEMO?'dp-vorfuehrung-static-':'dp-schueler-static-';
-const CACHE=PREFIX+'v3';
+const CACHE=PREFIX+'v4';
 const toURL=p=>new URL(p,self.registration.scope).href;
 const ROOT=toURL('./');
-const STATIC=['./','./index.html','./manifest.webmanifest','../schueler/styles.css?v=4','../schueler/app.js?v=4','../grammar-present.js?v=1','../assets/schueler-emblem.webp','../assets/app-icon-192.png','../assets/app-icon-512.png'].map(toURL);
+const STATIC=['./','./index.html','./manifest.webmanifest','../schueler/styles.css?v=4','../schueler/app.js?v=5','../grammar-present.js?v=2','../assets/schueler-emblem.webp','../assets/app-icon-192.png','../assets/app-icon-512.png'].map(toURL);
 const ALLOWED=new Set(STATIC);
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(STATIC);await self.skipWaiting()})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith(PREFIX)&&key!==CACHE)await caches.delete(key);await self.clients.claim()})()));

@@ -1145,6 +1145,16 @@ const DP_PRESENT = {
       "parent": "stem"
     },
     {
+      "id": "aux-modal",
+      "label": "Hilfs- und Modalverben",
+      "children": [
+        "aux",
+        "modal"
+      ],
+      "verbs": [],
+      "hideChildren": true
+    },
+    {
       "id": "aux",
       "label": "Hilfsverben",
       "verbs": [
@@ -1181,7 +1191,9 @@ const DP_PRESENT = {
             "werden"
           ]
         }
-      ]
+      ],
+      "parent": "aux-modal",
+      "legacy": true
     },
     {
       "id": "modal",
@@ -1265,7 +1277,9 @@ const DP_PRESENT = {
           ],
           "note": "Höflichkeitsform (Konjunktiv II von mögen), keine eigene Infinitivform."
         }
-      ]
+      ],
+      "parent": "aux-modal",
+      "legacy": true
     },
     {
       "id": "separable",
